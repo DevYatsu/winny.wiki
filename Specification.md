@@ -2,55 +2,61 @@
 
 winny is a voice assistant for your Mac. You press a shortcut, say what you want, and winny does it.
 
-This page describes what winny is meant to do. It is not built yet. Developer details are in the [Technical Notes](Technical-Notes).
+None of it is built yet. This page describes how it should work, and the [Technical Notes](Technical-Notes) explain how we plan to build it.
 
 ## How you use it
 
-1. Press **Option + A**. A small floating icon of a speaker appears. You stay in the app you were using.
-2. Say your request. The sound waves on the icon move with your voice.
-3. Stop talking. After a short pause, winny starts working.
-4. winny shows a check mark, plays a soft sound and disappears.
+Say you're writing an email and want a paragraph cleaned up.
 
-Press **Esc** at any time to cancel.
+1. Highlight the paragraph and press Option + A. A small floating speaker icon appears, and your cursor stays in the email.
+2. Say "fix the grammar of what I highlighted". The sound waves around the icon move with your voice.
+3. Stop talking. After a short pause, winny gets to work.
+4. When it's done, you see a check mark, hear a soft chime, and the icon goes away.
+
+Changed your mind? Press Esc at any point to cancel.
 
 ## What winny does
 
-- **Listens only when you ask.** The microphone is on only after you press the shortcut.
-- **Turns speech into text on your Mac.** Your voice recording is not sent anywhere.
-- **Uses an AI service to understand you.** You choose which service.
-- **Stays out of the way.** It has no Dock icon and aims to use almost no resources while waiting.
-- **Lets you adjust it.** You can set the AI service and change the shortcut in a settings file.
+winny only uses the microphone after you press the shortcut. Your Mac turns your speech into text itself, so the recording of your voice isn't sent anywhere.
+
+To work out what you meant, winny sends that text to an AI service of your choice.
+
+The rest of the time it should stay out of your way. It has no Dock icon, and the goal is for it to use next to nothing while it waits. A settings file lets you pick the AI service and change the shortcut.
 
 ## Actions
 
-**This list will be updated later.** It shows the first planned actions. They may change, and others may be added.
+This is a first list, and it will be updated later. Actions may change, and new ones may be added.
 
-| You want to | Example request |
+| You want to | You could say |
 |---|---|
-| Work with copied text | "Translate my clipboard to French" |
-| Fix or rewrite highlighted text | "Fix the grammar of what I highlighted" |
+| Work with text you copied | "Translate my clipboard to French" |
+| Fix or rewrite text you highlighted | "Fix the grammar of what I highlighted" |
 | Open a website | "Open github.com" |
 | Control Spotify | "Next song" |
 
 ## Your privacy and safety
 
-- Your request, as text, goes to the AI service you chose. So does any copied or highlighted text that winny reads to carry it out. If the service is online, this text leaves your Mac.
-- winny can only perform the actions it has been given. It cannot run any command it likes.
-- Text you copy or highlight could contain hidden instructions that mislead the AI, for example to send information to a website. How to prevent this is not yet decided.
-- Your AI service key (a kind of password) is planned to be kept in the settings file. A safer storage option is still being considered.
+Your voice stays on your Mac, but your words don't necessarily. The text of your request goes to the AI service you chose. If a request involves copied or highlighted text, that text goes too. With an online service, all of it leaves your computer.
+
+winny can only do the actions it has been given. It can't run whatever command it likes.
+
+There is one risk we haven't solved. Text you copy or highlight could hide instructions meant to mislead the AI, such as telling it to send information to a website. We don't have a decided defence against this yet.
+
+To use most online AI services you need a key, which works like a password. The current plan is to keep it in the settings file. We're still considering a safer place for it.
 
 ## Permissions your Mac will ask for
 
-| Permission | Why |
+| Permission | Why winny needs it |
 |---|---|
 | Microphone | To hear you |
 | Speech Recognition | To turn your voice into text |
 | Accessibility | To copy and paste highlighted text for you |
 | Automation | To control Spotify |
 
-## Limits
+## What we don't know yet
 
-- Speech recognition on your Mac is not available for every language.
-- It is not yet confirmed that the floating icon can have a transparent background. This will be tested first.
-- It is not yet confirmed that the icon can appear without taking you out of your current app. This will be tested first.
-- The goal of using less than 10 MB of memory has not been measured.
+Your Mac can't recognize speech on its own in every language, so winny won't work with all of them.
+
+Two things about the floating icon still need testing: whether it can have a see-through background, and whether it can appear without pulling you out of the app you're using.
+
+We'd like winny to use less than 10 MB of memory. Nobody has measured that yet.

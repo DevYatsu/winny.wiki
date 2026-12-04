@@ -1,10 +1,10 @@
 # Technical Notes
 
-Details for developers. For a plain-language overview, read the [Specification](Specification).
+This page is for whoever builds winny. For the plain-language version, read the [Specification](Specification).
 
 ## Goal and constraints
 
-winny is a background macOS daemon written in Rust. Option+A activates it. It transcribes speech on-device, sends the text to a large language model (LLM) endpoint with tool schemas, and runs the selected local actions.
+winny is a background macOS daemon written in Rust. When you press Option+A, it transcribes your speech on-device and sends the text to a large language model (LLM) along with a description of each available tool. It then runs whichever tools the model picks.
 
 | Constraint | Target |
 |---|---|
@@ -14,7 +14,7 @@ winny is a background macOS daemon written in Rust. Option+A activates it. It tr
 | Privacy | Speech recognition stays on-device |
 | Safety | Only typed, scoped tools; no arbitrary shell execution |
 
-The transcript, and any clipboard or selection text a tool returns, leaves the device when the LLM endpoint is remote.
+If the LLM endpoint is remote, the transcript leaves the device. So does any clipboard or selection text that a tool returns.
 
 ## State machine
 
@@ -26,16 +26,15 @@ The transcript, and any clipboard or selection text a tool returns, leaves the d
 | Executing | Pulse or spinner | The dispatcher runs the matched tools | Thinking with the tool results |
 | Done | Checkmark and chime | Brief confirmation | Idle |
 
-Esc cancels from any active state. The following behaviors are proposed additions to the original plan:
+Esc cancels from any active state.
 
-- A failure shows an error state, then returns to Idle.
-- Listening without speech times out.
+We also propose two behaviors that the original plan didn't cover. A failure shows an error state before returning to Idle, and Listening times out if nobody speaks.
 
 ## LLM and tools
 
-**The tool list is not final.** The tools below are a first version and will be updated later. They can be changed, replaced or extended, so do not treat this list as the complete or permanent set. The stable part is the `Tool` trait and its rules: each tool is typed, narrowly scoped and runs no arbitrary shell input.
+The tool list below is a first version and will be updated later. Expect tools to be changed, replaced or added.
 
-Each tool implements one `Tool` trait: `name`, `description`, `parameters_schema`, `execute`. Adding a tool does not change the dispatcher (Open/Closed principle).
+What should stay put is the contract. Every tool implements the `Tool` trait (`name`, `description`, `parameters_schema`, `execute`), takes typed input, has a narrow scope and never runs arbitrary shell input. You can add a tool without touching the dispatcher (the Open/Closed principle).
 
 | Tool | Action | Guard |
 |---|---|---|
@@ -44,19 +43,21 @@ Each tool implements one `Tool` trait: `name`, `description`, `parameters_schema
 | `open_url` | Open a URL (`open`) | `http` and `https` only |
 | `spotify_control` | Playback control (`osascript`) | Enumerated actions; fixed scripts |
 
-The model performs text transformations such as translation itself.
+There's no translation tool because the model can translate text itself.
 
-**Prompt injection:** clipboard and selection text is untrusted. It can instruct the model to call tools, for example to leak data through a URL passed to `open_url`. The scheme allowlist does not stop that leak. The mitigation is an open question.
+Treat clipboard and selection text as untrusted, because it can carry instructions to the model (prompt injection). A hostile paragraph could ask the model to leak data through a URL passed to `open_url`, and limiting URLs to `http` and `https` won't stop that. We haven't chosen a mitigation.
 
-The first release targets the OpenAI-compatible format. The Anthropic adapter follows later (YAGNI: one wire format until the loop works).
+We start with the OpenAI-compatible API format and add an Anthropic adapter later. One format is enough until the tool loop works (YAGNI, "you aren't gonna need it").
 
 ## Configuration
 
-The file holds API endpoint, model name, API key and hotkey. A minimal loader is needed as soon as the LLM request exists, because a bundled app does not inherit shell environment variables. Storing the key in the file is the proposed simple option; the macOS Keychain is the safer alternative.
+Settings live in `~/.config/voice-assistant/config.toml`: API endpoint, model name, API key and hotkey. We need a basic loader as soon as winny talks to the LLM, since a bundled app doesn't inherit your shell's environment variables.
+
+Keeping the API key in that file is the simple option we propose. The macOS Keychain would be safer.
 
 ## Packaging and permissions
 
-macOS requires a `.app` bundle with usage descriptions for microphone and speech access.
+macOS only grants microphone and speech access to a `.app` bundle that includes a usage description for each.
 
 | Permission | Needed for |
 |---|---|
@@ -65,7 +66,7 @@ macOS requires a `.app` bundle with usage descriptions for microphone and speech
 | Accessibility | Synthetic key events |
 | Automation (`NSAppleEventsUsageDescription`) | Controlling Spotify |
 
-Ad-hoc signatures change between builds, so macOS may ask for permissions again after a rebuild.
+If you sign builds ad hoc, the signature changes every time, and macOS may ask for the permissions again after a rebuild.
 
 ## Risks and open questions
 
@@ -75,13 +76,13 @@ Ad-hoc signatures change between builds, so macOS may ask for permissions again 
 | Transparency | softbuffer 0.4.8 on macOS presents with `NoneSkipFirst` and discards alpha | Confirmed in source; needs a prototype |
 | Memory budget | Apple frameworks, TLS and the async runtime may exceed 10 MB | Unmeasured |
 | On-device locales | Not every locale supports on-device recognition | Handle at runtime |
-| Prompt injection | See LLM and tools | Open |
+| Prompt injection | See [LLM and tools](#llm-and-tools) | Open |
 | API key storage | Config file or Keychain | Open |
-| Missing section | The source plan jumps from section 2 to section 4 | Owner to supply section 3 if it exists |
+| Missing section | The original plan jumps from section 2 to section 4 | Waiting for section 3, if there is one |
 
 ## Architecture and crate stack
 
-The state machine and tool loop stay independent of the macOS APIs (ports and adapters). This allows unit tests without a microphone or a window.
+The state machine and tool loop don't depend on macOS APIs directly (the ports and adapters pattern), so we can unit test them without a microphone or a window.
 
 Versions were checked against crates.io on 2026-12-04. The project has no dependencies yet.
 
