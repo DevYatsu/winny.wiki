@@ -15,13 +15,13 @@ Say you're writing an email and want a paragraph cleaned up.
 
 If you ask a question instead, such as "what does this word mean?", the answer appears in a text bubble. You can read it, copy it and close it.
 
-Changed your mind? Press Esc at any point to cancel.
+Changed your mind? Press Esc at any point to cancel. Pressing Option + A again while winny is listening sends your request straight away. While it's working or waiting for your approval, a second press does nothing, and from an answer it starts a new request.
 
 ## Tasks with several steps
 
 For a bigger job, winny proposes a plan and waits for you. Say you ask it to set up a new project folder. It might suggest a few terminal commands, to be run one after another.
 
-You see each command exactly as it would run, and you accept or reject them one at a time. Nothing runs until you accept it. After each step you see the result before moving on. If you reject a step, the steps after it are dropped.
+You see each command exactly as it would run, and you accept or reject them one at a time. Nothing runs until you click Accept, so pressing Return in another app can't approve anything by accident. After each step you see the result before moving on. If you reject a step, the steps after it are dropped.
 
 Read a command before you accept it. The AI that wrote it can be wrong, and winny can't undo what a command does.
 
@@ -43,6 +43,12 @@ On the Mac, winny uses Apple's Liquid Glass style for the floating icon, the tex
 - your Mac's settings for reducing transparency and motion are respected.
 
 We may bring winny to other systems later. They won't have Liquid Glass, so they'll get a simpler see-through or solid style with the same layout and behaviour.
+
+## What you need, and what winny won't do
+
+winny needs macOS 26 or later.
+
+The first version has no wake word, so you always start it with the shortcut. It also doesn't remember earlier conversations.
 
 ## Languages
 
@@ -87,7 +93,5 @@ To use most online AI services you need a key, which works like a password. The 
 Your Mac can't recognize speech on its own in every language, so winny won't work with all of them.
 
 The floating windows still need testing, mainly whether you can click Accept or Reject without being pulled out of the app you're using.
-
-Liquid Glass needs a recent version of macOS. We propose requiring macOS 26 or later.
 
 We'd like winny to use less than 10 MB of memory. Nobody has measured that yet. We also haven't set how fast it should respond or how long you can speak.

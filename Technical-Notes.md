@@ -17,7 +17,7 @@ winny is a background daemon written in Rust, targeting macOS first. When you pr
 
 If the LLM endpoint is remote, the transcript leaves the device. So does any clipboard text, selection text or command output that a tool returns.
 
-Proposed non-goals for the first version: wake word, conversation memory across sessions, and operating systems other than macOS.
+winny requires macOS 26.0 or later. Non-goals for the first version are a wake word, memory between sessions, and operating systems other than macOS.
 
 ## State machine
 
@@ -36,7 +36,7 @@ A session is one trip from Idle back to Idle. The session controller owns the st
 
 ### Events
 
-Each cell gives the next state or the reaction. The table is a proposal. A dash means the event can't occur or is ignored. The controller always ignores events from a cancelled session.
+Each cell gives the next state or the reaction. A dash means the event can't occur or is ignored. The controller always ignores events from a cancelled session.
 
 | Event | Idle | Listening | Thinking | Awaiting approval | Executing | Answer, Done or Error |
 |---|---|---|---|---|---|---|
@@ -98,7 +98,7 @@ A command runs with your full user rights. Approval is the only barrier against 
 
 Once a session has read clipboard text, selection text or command output, every `external` tool call needs approval.
 
-Accepting needs a click on the card. We propose no bare Return shortcut, because a key typed for another app could approve a command.
+Accepting needs a click on the card. There is no Return shortcut, because a key typed for another app could approve a command.
 
 ### Prompt injection
 
@@ -135,7 +135,7 @@ If you sign builds ad hoc, the signature changes every time, and macOS may ask f
 |---|---|---|
 | Focus and clicks | The panel must accept clicks without taking focus from the active app; selection paste depends on it | Needs a prototype |
 | Focus stealing in winit | winit 0.30.13 `set_visible(true)` calls `makeKeyAndOrderFront` | Confirmed in source |
-| Liquid Glass | `NSGlassEffectView` needs macOS 26; bindings exist in `objc2-app-kit` 0.3.2 | Minimum version proposed |
+| Liquid Glass | `NSGlassEffectView` needs macOS 26.0; bindings exist in `objc2-app-kit` 0.3.2 | Confirmed in the SDK header; sets the minimum version |
 | Transparency in softbuffer | softbuffer 0.4.8 on macOS discards alpha | Confirmed in source; not used for the macOS UI |
 | Shell commands | A user can approve a destructive command | Accepted, with the approval rules |
 | Memory budget | Apple frameworks, TLS and the async runtime may exceed 10 MB | Unmeasured |
