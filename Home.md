@@ -1,5 +1,6 @@
 # winny
 
-Voice-triggered macOS assistant daemon.
+A voice assistant for your Mac.
 
-- [Specification](Specification)
+- [Specification](Specification): what winny does, in plain language
+- [Technical Notes](Technical-Notes): details for developers
