@@ -1,1 +1,5 @@
-Welcome to the winny wiki!
+# winny
+
+Voice-triggered macOS assistant daemon.
+
+- [Specification](Specification)
