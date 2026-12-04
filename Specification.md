@@ -51,5 +51,6 @@ Press **Esc** at any time to cancel.
 ## Limits
 
 - Speech recognition on your Mac is not available for every language.
-- It is not yet confirmed that the icon can appear transparent without taking you out of your current app. This will be tested first.
+- It is not yet confirmed that the floating icon can have a transparent background. This will be tested first.
+- It is not yet confirmed that the icon can appear without taking you out of your current app. This will be tested first.
 - The goal of using less than 10 MB of memory has not been measured.
