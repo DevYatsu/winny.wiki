@@ -48,11 +48,11 @@ The model performs text transformations such as translation itself.
 
 **Prompt injection:** clipboard and selection text is untrusted. It can instruct the model to call tools, for example to leak data through a URL passed to `open_url`. The scheme allowlist does not stop that leak. The mitigation is an open question.
 
-The first release targets the OpenAI-compatible format. The Anthropic adapter follows in M4 (YAGNI: one wire format until the loop works).
+The first release targets the OpenAI-compatible format. The Anthropic adapter follows later (YAGNI: one wire format until the loop works).
 
 ## Configuration
 
-The file holds API endpoint, model name, API key and hotkey. A minimal loader arrives in M3, earlier than the original plan, because a bundled app does not inherit shell environment variables. M4 completes it. Storing the key in the file is the proposed simple option; the macOS Keychain is the safer alternative.
+The file holds API endpoint, model name, API key and hotkey. A minimal loader is needed as soon as the LLM request exists, because a bundled app does not inherit shell environment variables. Storing the key in the file is the proposed simple option; the macOS Keychain is the safer alternative.
 
 ## Packaging and permissions
 
@@ -71,8 +71,8 @@ Ad-hoc signatures change between builds, so macOS may ask for permissions again 
 
 | Item | Detail | Status |
 |---|---|---|
-| Focus stealing | winit 0.30.13 `set_visible(true)` calls `makeKeyAndOrderFront` | Confirmed in source; spike in M1 |
-| Transparency | softbuffer 0.4.8 on macOS presents with `NoneSkipFirst` and discards alpha | Confirmed in source; spike in M1 |
+| Focus stealing | winit 0.30.13 `set_visible(true)` calls `makeKeyAndOrderFront` | Confirmed in source; needs a prototype |
+| Transparency | softbuffer 0.4.8 on macOS presents with `NoneSkipFirst` and discards alpha | Confirmed in source; needs a prototype |
 | Memory budget | Apple frameworks, TLS and the async runtime may exceed 10 MB | Unmeasured |
 | On-device locales | Not every locale supports on-device recognition | Handle at runtime |
 | Prompt injection | See LLM and tools | Open |
@@ -99,26 +99,3 @@ Versions were checked against crates.io on 2026-12-04. The project has no depend
 | Clipboard | `arboard` | | 3.7.0 | |
 | Open URL | `open` | | 5.4.5 | |
 | Key events | `enigo` | | 0.6.1 | |
-
-## Milestones and issues
-
-| Issue | Milestone | Type | Title | Blocked by |
-|---|---|---|---|---|
-| [#1](https://github.com/DevYatsu/winny/issues/1) | M1 | AFK | Run winny as a signed .app accessory daemon | - |
-| [#2](https://github.com/DevYatsu/winny/issues/2) | M1 | HITL | Spike: show the HUD without taking keyboard focus | #1 |
-| [#3](https://github.com/DevYatsu/winny/issues/3) | M1 | HITL | Spike: render a transparent pill on macOS | #1 |
-| [#4](https://github.com/DevYatsu/winny/issues/4) | M1 | AFK | Toggle the 72x72 HUD with Option+A | #2, #3 |
-| [#5](https://github.com/DevYatsu/winny/issues/5) | M2 | HITL | Pulse the speaker waves with live microphone level | #4 |
-| [#6](https://github.com/DevYatsu/winny/issues/6) | M2 | HITL | Transcribe speech on-device and commit after silence | #5 |
-| [#7](https://github.com/DevYatsu/winny/issues/7) | M3 | AFK | Send the transcript to an OpenAI-compatible LLM endpoint | #6 |
-| [#8](https://github.com/DevYatsu/winny/issues/8) | M3 | AFK | Add the Tool trait, tool-call loop and open_url | #7 |
-| [#9](https://github.com/DevYatsu/winny/issues/9) | M3 | AFK | Add clipboard read and write tools | #8 |
-| [#10](https://github.com/DevYatsu/winny/issues/10) | M3 | HITL | Edit the highlighted text in place | #9 |
-| [#11](https://github.com/DevYatsu/winny/issues/11) | M3 | HITL | Add the spotify_control tool | #8 |
-| [#12](https://github.com/DevYatsu/winny/issues/12) | M4 | AFK | Cancel any active session with Esc | #8 |
-| [#13](https://github.com/DevYatsu/winny/issues/13) | M4 | AFK | Add the Done checkmark and synthesized chimes | #8 |
-| [#14](https://github.com/DevYatsu/winny/issues/14) | M4 | AFK | Complete the config file with hotkey customization | #7 |
-| [#15](https://github.com/DevYatsu/winny/issues/15) | M4 | AFK | Support the Anthropic Messages API | #8, #14 |
-| [#16](https://github.com/DevYatsu/winny/issues/16) | M4 | HITL | Verify the memory and idle CPU budgets | #10, #11, #13, #12 |
-
-HITL (human in the loop) issues need a human decision or a check on a real Mac. AFK (away from keyboard) issues do not.
